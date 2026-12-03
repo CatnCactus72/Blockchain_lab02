@@ -1,0 +1,104 @@
+TASK 1:
+{
+Private Key (WIF): ...
+Public Key (hex): 02459bcbb3d6affb97e23b9c0de64a29421ac1222490b0b9f71ee249e3b134331a
+P2PKH Testnet Address: mmkgZgSbHcvMEFGp4yVN9weVcApjeenA5j
+
+kết quả hiển thị trong link:
+https://mempool.space/testnet4/api/address/<ĐỊA_CHỈ_P2PKH>/utxo
+    {
+        "txid":"737c51360af4caa619403c274fed177a0c01b03a584b3ee6bc1fe0be452c3652",
+        "vout":0,
+        "status":{
+            "confirmed":true,
+            "block_height":163976,
+            "block_hash":"00000000588f131490f6617144dc89b2cffde617a9d176c6b26cd66f42b5926e",
+            "block_time":1795980876
+        },
+        "value":65000
+    },
+
+Bơm từ faucet thêm 3 lần nữa:
+[
+    {
+        "txid":"6f5a970540b18c32493fd203279bdeb5e1d523228a4742d36c70584db3658f32",
+        "vout":2,
+        "status":{
+            "confirmed":true,
+            "block_height":164066,
+            "block_hash":"0000000000000000b3d8640044e83e072df447cccd4bb2133f01e5b18d10e884",
+            "block_time":1796027966
+        },
+        "value":65000
+    },
+    {
+        "txid":"f10f09e020b8ee11bea9accc1eea2f6ac2be7d555f7584e48bbd308d94928c12",
+        "vout":1,
+        "status":{
+            "confirmed":true,
+            "block_height":164066,
+            "block_hash":"0000000000000000b3d8640044e83e072df447cccd4bb2133f01e5b18d10e884",
+            "block_time":1796027966
+        },
+        "value":66000
+    },
+    {
+        "txid":"68b046f72fe18bd216cf30f42dbce0582f342515d93d4786ab19e23f48b4bc8a",
+        "vout":1,
+        "status":{
+            "confirmed":true,
+            "block_height":164066,
+            "block_hash":"0000000000000000b3d8640044e83e072df447cccd4bb2133f01e5b18d10e884",
+            "block_time":1796027966
+        },
+        "value":133000
+    }
+]
+
+DESTINATION ADDRESS:
+Private Key (WIF): ...
+Public Key (hex): 03b93731d555aaafa7cdadc70676f1bb955511901d7dd4a02f361a7d321b471526
+P2PKH Testnet Address: mucYuBqXce1DGP6rZgVpKaGtoBvkdTv1s3
+
+Chạy task1_spend_p2pkh.py:
+Lần chạy thứ 1 (nạp vào tài khoản thứ 2):
+From (P2PKH): mmkgZgSbHcvMEFGp4yVN9weVcApjeenA5j
+To (P2PKH): mucYuBqXce1DGP6rZgVpKaGtoBvkdTv1s3
+Total Input (sats): 65000
+Sent to destination (sats): 12345
+Change back (sats): 52655
+Raw TX Hex:
+ 010000000152362c45bee01fbce63e4b583ab0010c7a17ed4f273c4019a6caf40a36517c73000000006a47304402205a732da80e76edc7952f78ad6adff4624271516ada45172df486698b9fd318ad02201a15a48b606981b5392a6922e22e7d9351a1443a3fe386883cbc9a063ec284ee012102459bcbb3d6affb97e23b9c0de64a29421ac1222490b0b9f71ee249e3b134331affffffff0139300000000000001976a9149aa0ba6be9a32937be39b86acf10a18c5634912688ac00000000
+Broadcast thành công. New TXID: a6aec53cbc02a3094feb68cf15efb3f72deee07c90da9305c50a9f7f3c365bca
+}
+
+
+
+TASK 2:
+{
+Output lệnh python3 task2_create_multisig.py:
+Public Key 1 (hex): 02459bcbb3d6affb97e23b9c0de64a29421ac1222490b0b9f71ee249e3b134331a
+Public Key 2 (hex): 03b93731d555aaafa7cdadc70676f1bb955511901d7dd4a02f361a7d321b471526
+Redeem Script (hex): 522102459bcbb3d6affb97e23b9c0de64a29421ac1222490b0b9f71ee249e3b134331a2103b93731d555aaafa7cdadc70676f1bb955511901d7dd4a02f361a7d321b47152652ae
+Multisig P2SH Address: 2N9eis6hizKTBVHajr6hVrToZtMebWNc7HQ
+
+
+Output lệnh python3 task1_spend_p2pkh.py (Lần chạy thứ 2 (nạp tiền vào multisig P2SH address)):
+From (P2PKH): mmkgZgSbHcvMEFGp4yVN9weVcApjeenA5j
+To (P2PKH): 2N9eis6hizKTBVHajr6hVrToZtMebWNc7HQ 
+Total Input (sats): 131000
+Sent to destination (sats): 100000
+Change back (sats): 26000
+Raw TX Hex:
+ 0100000002328f65b34d58706cd342478a2223d5e1b5de9b2703d23f49328cb14005975a6f020000006a473044022072f5c632216212dbdc4b3b3bf3f7e9fd4f200882e52449e5859c1b8be91b245502200e5a71b60fb26b3b0af6620dc6810992de1a280e006b1b14d9b73d27beddc94d012102459bcbb3d6affb97e23b9c0de64a29421ac1222490b0b9f71ee249e3b134331affffffff128c92948d30bd8be484755f557dbec26a2fea1eccaca9be11eeb820e0090ff1010000006a4730440220200da3109bdd5a24988d77255639c8e51b6d6d3992e16f61ec1f3957a96001b4022072f3db6ade60db7709724ab57d16f252e84d64160470655f5f0d6519e04eed32012102459bcbb3d6affb97e23b9c0de64a29421ac1222490b0b9f71ee249e3b134331affffffff02a08601000000000017a914b3f3af2a13c4cb7db0b1c76e332200578e0c43478790650000000000001976a9144469726b24e558d0a9ddd44eb6bf4a3bc01fc57288ac00000000
+Broadcast thành công. New TXID: dd75f8ff04ab2fe0647de2998a9fbde8036fb576c27a2103ca525e23da85af7f
+
+
+Output lệnh python3 task2_spend_multisig.py:
+Multisig P2SH Address: 2N9eis6hizKTBVHajr6hVrToZtMebWNc7HQ
+Destination address: mucYuBqXce1DGP6rZgVpKaGtoBvkdTv1s3
+Fee (satoshis): 1235
+Raw TX Hex:
+ 01000000017faf85da235e52ca03217ac276b56f03e8bd9f8a99e27d64e02fab04fff875dd00000000da00483045022100ad48a40cfcffd8256e0abd285fef09e0ad5c23a2440f6e75deeef6f43f41113702206f55a1840ef32b277e13b4231497aa3ffdcec832d2b9cf76241edbb5762b008e0147304402207941a95eb60ca6059ae570b759141cefb17930fadaa0ce15c34d45c5ebf2f77f022048564459a4b374f2614a5202191d38198b6af5a526e2ee9bfe956828de7d713d0147522102459bcbb3d6affb97e23b9c0de64a29421ac1222490b0b9f71ee249e3b134331a2103b93731d555aaafa7cdadc70676f1bb955511901d7dd4a02f361a7d321b47152652aeffffffff01cd810100000000001976a9149aa0ba6be9a32937be39b86acf10a18c5634912688ac00000000
+Broadcast thành công. New TXID: 999dd743321b6b3e6827aa1d17c7fecebd716b01967f44904d54be025e0c41d9
+}
